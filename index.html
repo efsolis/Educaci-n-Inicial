@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141311">
+  <meta name="description" content="Descubre maquillaje para expresarte a tu manera. Color, cuidado y belleza sin reglas en LÚMINA.">
+  <title>LÚMINA — Tu belleza, tus reglas</title>
+  <style>
+    :root {
+      --ink: #171512;
+      --paper: #fffdf9;
+      --coral: #ff6757;
+      --pink: #f5a6bf;
+      --lime: #d7ed76;
+      --muted: #77716c;
+      --line: #e9e4dc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Arial", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+
+    .announcement {
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+      padding: 7px 16px;
+      background: var(--lime);
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      height: 76px;
+      padding: 0 6.2%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      background: var(--ink);
+      color: white;
+    }
+    .brand {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--coral); }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 42px);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .main-nav a { transition: color .2s ease; }
+    .main-nav a:hover { color: var(--pink); }
+    .header-actions { display: flex; align-items: center; gap: 19px; }
+    .icon-button {
+      min-width: 32px;
+      min-height: 36px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+    }
+    .icon-button svg { width: 20px; height: 20px; }
+    .bag-button { position: relative; }
+    .bag-count {
+      position: absolute;
+      top: -1px;
+      right: -8px;
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--coral);
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .hero {
+      min-height: min(660px, calc(100svh - 110px));
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #f2c4bc;
+    }
+    .hero-image {
+      position: absolute;
+      inset: 0 0 0 43%;
+      background:
+        linear-gradient(90deg, #f2c4bc 0%, rgba(242,196,188,.72) 9%, rgba(242,196,188,0) 37%),
+        url("https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1800&q=88") center 39% / cover;
+    }
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(42,23,25,.13), transparent 35%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(590px, 55%);
+      padding: 74px 0 82px 10%;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 23px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+    .hero h1 {
+      max-width: 570px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(58px, 8.5vw, 114px);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: .87;
+    }
+    .hero h1 em { color: #b94350; font-weight: 400; }
+    .hero-copy {
+      max-width: 340px;
+      margin: 26px 0 29px;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 23px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-2px); background: transparent; color: var(--ink); }
+    .button svg { width: 15px; height: 15px; }
+    .hero-note {
+      position: absolute;
+      right: 6%;
+      bottom: 28px;
+      z-index: 2;
+      padding: 12px 16px;
+      background: rgba(255,253,249,.9);
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .ticker {
+      padding: 15px 20px;
+      overflow: hidden;
+      background: var(--ink);
+      color: white;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: flex;
+      justify-content: space-around;
+      gap: 35px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .ticker b { color: var(--coral); font-size: 15px; }
+
+    .section { padding: 88px 8% 94px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 34px;
+    }
+    .section-heading .eyebrow { margin-bottom: 13px; }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1;
+    }
+    .text-link {
+      padding-bottom: 5px;
+      border-bottom: 1px solid currentColor;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+    .category-card {
+      min-height: 300px;
+      position: relative;
+      display: flex;
+      align-items: end;
+      overflow: hidden;
+      background: #eee3d7;
+    }
+    .category-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .category-card:hover img { transform: scale(1.05); }
+    .category-card::after {
+      content: "";
+      position: absolute;
+      inset: 25% 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.62));
+    }
+    .category-info { position: relative; z-index: 1; padding: 22px; color: white; }
+    .category-info h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 400;
+    }
+    .category-info span { font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+
+    .products-section { background: #f7f2eb; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 24px;
+    }
+    .filter-chip {
+      padding: 10px 15px;
+      border: 1px solid #d5cec4;
+      border-radius: 30px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .filter-chip:hover, .filter-chip.active { border-color: var(--ink); background: var(--ink); color: white; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .product-card { min-width: 0; }
+    .product-visual {
+      aspect-ratio: .83;
+      position: relative;
+      overflow: hidden;
+      background: #eadbd2;
+    }
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .product-card:hover .product-visual img { transform: scale(1.04); }
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 7px 9px;
+      background: var(--lime);
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .wishlist {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,253,249,.92);
+      color: var(--ink);
+      font-size: 19px;
+      cursor: pointer;
+    }
+    .wishlist[aria-pressed="true"] { color: #d64558; }
+    .product-details { padding: 14px 2px 0; }
+    .product-type { margin: 0 0 6px; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .product-name { margin: 0; font-size: 13px; font-weight: 700; }
+    .product-sub { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; }
+    .price { font-size: 12px; font-weight: 800; }
+    .add-button {
+      padding: 9px 10px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .add-button:hover { background: var(--ink); color: white; }
+    .empty-state { display: none; padding: 35px 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+    .campaign {
+      min-height: 450px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--pink);
+    }
+    .campaign-image {
+      min-height: 450px;
+      background: url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=85") center 35% / cover;
+    }
+    .campaign-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 60px clamp(35px, 8vw, 120px); }
+    .campaign-content .eyebrow { margin-bottom: 19px; }
+    .campaign-content h2 { margin: 0; font-family: var(--serif); font-size: clamp(43px, 5.2vw, 67px); font-weight: 400; letter-spacing: -.06em; line-height: .98; }
+    .campaign-content p:not(.eyebrow) { max-width: 360px; margin: 19px 0 25px; font-size: 13px; line-height: 1.8; }
+    .campaign-content .button { border-color: var(--ink); background: var(--ink); }
+    .campaign-content .button:hover { background: transparent; color: var(--ink); }
+
+    .newsletter { padding: 73px 24px 78px; text-align: center; }
+    .newsletter .eyebrow { justify-content: center; }
+    .newsletter h2 { margin: 0; font-family: var(--serif); font-size: clamp(38px, 5vw, 56px); font-weight: 400; letter-spacing: -.05em; }
+    .newsletter p { margin: 13px 0 24px; color: var(--muted); font-size: 12px; }
+    .newsletter-form { width: min(440px, 100%); display: flex; margin: auto; border-bottom: 1px solid var(--ink); }
+    .newsletter-form input { flex: 1; min-width: 0; padding: 13px 4px; border: 0; outline: 0; background: transparent; font-size: 12px; }
+    .newsletter-form button { padding: 0 7px; border: 0; background: transparent; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; cursor: pointer; }
+    .form-message { min-height: 18px; margin: 10px 0 0 !important; color: #526521 !important; font-size: 11px !important; }
+
+    .footer { padding: 40px 8% 25px; background: var(--ink); color: white; }
+    .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 35px; padding-bottom: 35px; }
+    .footer-brand { max-width: 270px; }
+    .footer-brand .brand { display: inline-block; margin-bottom: 13px; }
+    .footer-brand p { color: #c4beb7; font-size: 11px; line-height: 1.7; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 55px; }
+    .footer-links h3 { margin: 4px 0 13px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .footer-links a { display: block; margin: 9px 0; color: #c4beb7; font-size: 11px; }
+    .footer-links a:hover { color: var(--pink); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 18px; border-top: 1px solid #393632; color: #aaa39b; font-size: 9px; }
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 10;
+      padding: 14px 19px;
+      transform: translateY(90px);
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      opacity: 0;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .toast.visible { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 760px) {
+      .site-header { height: 66px; padding: 0 5%; }
+      .main-nav { gap: 15px; font-size: 9px; }
+      .header-actions { gap: 9px; }
+      .hero { min-height: 640px; align-items: flex-end; }
+      .hero-image { inset: 0 0 0 12%; background-position: center 35%; }
+      .hero-image::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #f2c4bc 0%, rgba(242,196,188,.92) 12%, rgba(242,196,188,.15) 70%); }
+      .hero-content { width: 100%; padding: 0 8% 78px; }
+      .hero h1 { font-size: clamp(64px, 15vw, 96px); }
+      .hero-copy { max-width: 290px; }
+      .hero-note { right: 5%; bottom: 17px; }
+      .ticker-track { justify-content: flex-start; width: max-content; animation: ticker 24s linear infinite; }
+      @keyframes ticker { to { transform: translateX(-45%); } }
+      .section { padding: 66px 6% 70px; }
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .category-card { min-height: 250px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 13px; }
+      .campaign { grid-template-columns: 1fr; }
+      .campaign-image { min-height: 350px; }
+      .campaign-content { padding: 52px 8%; }
+      .footer { padding-right: 6%; padding-left: 6%; }
+      .footer-main { flex-direction: column; }
+      .footer-links { gap: 35px; }
+    }
+    @media (max-width: 470px) {
+      .announcement { font-size: 8px; }
+      .site-header { gap: 8px; }
+      .brand { font-size: 18px; }
+      .main-nav { gap: 11px; font-size: 8px; }
+      .main-nav a:nth-child(3) { display: none; }
+      .header-actions { gap: 5px; }
+      .header-actions .icon-button:first-child { display: none; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .section-heading .text-link { margin-top: 2px; }
+      .category-card { min-height: 205px; }
+      .category-info { padding: 15px; }
+      .category-info h3 { font-size: 25px; }
+      .footer-links { gap: 23px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Un pequeño regalo para ti: envío gratis en tu primera compra</div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Lúmina, inicio">LÚMINA<span>.</span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#novedades">Novedades</a>
+      <a href="#coleccion">Maquillaje</a>
+      <a href="#historia">Nuestra vibra</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="search-focus" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="icon-button bag-button" aria-label="Bolsa de compras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span class="bag-count" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Retrato de belleza con maquillaje luminoso"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Coloréate a tu manera</p>
+        <h1 id="hero-title">Tu belleza,<br><em>tus reglas.</em></h1>
+        <p class="hero-copy">Para los días de brillo sutil y los de toda la actitud. El maquillaje que te sigue el ritmo, nunca las reglas.</p>
+        <a class="button" href="#coleccion">Descubre tu próximo look
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="hero-note">Piel real. Brillo real. Tú.</div>
+    </section>
+
+    <div class="ticker" aria-label="Frases de la marca">
+      <div class="ticker-track">
+        <span>Más color, menos reglas</span><b>✳</b><span>Tu piel, tu historia</span><b>✳</b><span>Brilla a tu manera</span><b>✳</b><span>Más color, menos reglas</span><b>✳</b><span>Tu piel, tu historia</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="section" id="novedades">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Encuentra tu mood</p>
+          <h2>¿Qué te apetece hoy?</h2>
+        </div>
+        <a class="text-link" href="#coleccion">Ver todo</a>
+      </div>
+      <div class="category-grid">
+        <a class="category-card" href="#coleccion" data-category-link="Rostro">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80" alt="Selección de productos para rostro" loading="lazy">
+          <div class="category-info"><h3>Rostro</h3><span>Tu lienzo, tus reglas ↗</span></div>
+        </a>
+        <a class="category-card" href="#coleccion" data-category-link="Labios">
+          <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80" alt="Labiales en tonos intensos" loading="lazy">
+          <div class="category-info"><h3>Labios</h3><span>Di mucho con color ↗</span></div>
+        </a>
+        <a class="category-card" href="#coleccion" data-category-link="Ojos">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80" alt="Paleta de maquillaje para ojos" loading="lazy">
+          <div class="category-info"><h3>Ojos</h3><span>Miradas que hablan ↗</span></div>
+        </a>
+        <a class="category-card" href="#coleccion" data-category-link="Cuidado">
+          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80" alt="Productos de cuidado para la piel" loading="lazy">
+          <div class="category-info"><h3>Cuidado</h3><span>Un ratito para ti ↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section products-section" id="coleccion">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Favoritos de la comunidad</p>
+          <h2>Pequeños flechazos.</h2>
+        </div>
+        <a class="text-link" href="#newsletter">Te mereces algo lindo</a>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar productos">
+        <button class="filter-chip active" type="button" data-filter="Todos" aria-pressed="true">Todo</button>
+        <button class="filter-chip" type="button" data-filter="Rostro" aria-pressed="false">Rostro</button>
+        <button class="filter-chip" type="button" data-filter="Labios" aria-pressed="false">Labios</button>
+        <button class="filter-chip" type="button" data-filter="Ojos" aria-pressed="false">Ojos</button>
+        <button class="filter-chip" type="button" data-filter="Cuidado" aria-pressed="false">Cuidado</button>
+        <input id="product-search" aria-label="Buscar entre los productos" type="search" placeholder="Buscar tu favorito…" style="margin-left:auto;max-width:190px;padding:8px 4px;border:0;border-bottom:1px solid #bdb5aa;background:transparent;font-size:11px;outline:none">
+      </div>
+      <div class="product-grid">
+        <article class="product-card" data-category="Rostro" data-name="skin glow serum tint">
+          <div class="product-visual">
+            <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80" alt="Base ligera Skin Glow" loading="lazy">
+            <span class="product-tag">Más querido</span>
+            <button class="wishlist" type="button" aria-label="Añadir Skin Glow a favoritos" aria-pressed="false">♡</button>
+          </div>
+          <div class="product-details"><p class="product-type">Rostro · acabado luminoso</p><h3 class="product-name">Skin Glow Serum Tint</h3><p class="product-sub">Tu piel, pero descansada.</p><div class="product-bottom"><span class="price">$24.00</span><button class="add-button" type="button">Añadir +</button></div></div>
+        </article>
+        <article class="product-card" data-category="Labios" data-name="lip treat juicy balm">
+          <div class="product-visual">
+            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80" alt="Bálsamo hidratante Lip Treat" loading="lazy">
+            <span class="product-tag">Nuevo</span>
+            <button class="wishlist" type="button" aria-label="Añadir Lip Treat a favoritos" aria-pressed="false">♡</button>
+          </div>
+          <div class="product-details"><p class="product-type">Labios · cereza suave</p><h3 class="product-name">Lip Treat Juicy Balm</h3><p class="product-sub">Un beso de color e hidratación.</p><div class="product-bottom"><span class="price">$16.00</span><button class="add-button" type="button">Añadir +</button></div></div>
+        </article>
+        <article class="product-card" data-category="Ojos" data-name="play nice mini palette">
+          <div class="product-visual">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80" alt="Paleta de sombras Play Nice" loading="lazy">
+            <span class="product-tag">Edición limitada</span>
+            <button class="wishlist" type="button" aria-label="Añadir Play Nice a favoritos" aria-pressed="false">♡</button>
+          </div>
+          <div class="product-details"><p class="product-type">Ojos · 8 tonos versátiles</p><h3 class="product-name">Play Nice Mini Palette</h3><p class="product-sub">De un brillito a toda la noche.</p><div class="product-bottom"><span class="price">$28.00</span><button class="add-button" type="button">Añadir +</button></div></div>
+        </article>
+        <article class="product-card" data-category="Cuidado" data-name="cloud nine face cream">
+          <div class="product-visual">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80" alt="Crema hidratante Cloud Nine" loading="lazy">
+            <span class="product-tag">Piel feliz</span>
+            <button class="wishlist" type="button" aria-label="Añadir Cloud Nine a favoritos" aria-pressed="false">♡</button>
+          </div>
+          <div class="product-details"><p class="product-type">Cuidado · hidratación diaria</p><h3 class="product-name">Cloud Nine Face Cream</h3><p class="product-sub">Tu abrazo hidratante de cada día.</p><div class="product-bottom"><span class="price">$22.00</span><button class="add-button" type="button">Añadir +</button></div></div>
+        </article>
+      </div>
+      <p class="empty-state" aria-live="polite">No encontramos ese flechazo. Prueba otra búsqueda. ♡</p>
+    </section>
+
+    <section class="campaign" id="historia">
+      <div class="campaign-image" role="img" aria-label="Retrato natural de una persona con maquillaje fresco"></div>
+      <div class="campaign-content">
+        <p class="eyebrow">Sin filtros. Sin permiso.</p>
+        <h2>El mejor look<br>es ser tú.</h2>
+        <p>Creemos en una belleza que se siente como tú: libre, divertida y hecha para disfrutarla. Sin manuales, sin pedir permiso.</p>
+        <a class="button" href="#coleccion">Conoce Lúmina <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <p class="eyebrow">Cartitas bonitas, cero spam</p>
+      <h2>Un poquito de brillo en tu inbox.</h2>
+      <p>Novedades, inspiración y un 10% de bienvenida. Solo cosas lindas.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <label for="email" class="visually-hidden">Tu correo electrónico</label>
+        <input id="email" type="email" placeholder="Tu correo electrónico" required>
+        <button type="submit">Quiero entrar ↗</button>
+      </form>
+      <p class="form-message" id="form-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#">LÚMINA<span>.</span></a>
+        <p>Maquillaje para sentirte más tú. Hecho para expresarte, jugar y brillar con tus propias reglas.</p>
+      </div>
+      <div class="footer-links">
+        <div><h3>Te ayudamos</h3><a href="#newsletter">Preguntas frecuentes</a><a href="#newsletter">Envíos y devoluciones</a></div>
+        <div><h3>Encuéntranos</h3><a href="#historia">Instagram ↗</a><a href="#historia">TikTok ↗</a></div>
+        <div><h3>Lo importante</h3><a href="#historia">Nuestra historia</a><a href="#newsletter">Contacto</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 LÚMINA BEAUTY. Hecho para brillar.</span><span>Privacidad &nbsp; · &nbsp; Términos</span></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-chip");
+    const productCards = document.querySelectorAll(".product-card");
+    const searchInput = document.querySelector("#product-search");
+    const emptyState = document.querySelector(".empty-state");
+    let activeFilter = "Todos";
+    let bagCount = 0;
+    let toastTimer;
+
+    function updateProducts() {
+      const query = searchInput.value.trim().toLocaleLowerCase("es");
+      let visibleCount = 0;
+      productCards.forEach((card) => {
+        const matchesCategory = activeFilter === "Todos" || card.dataset.category === activeFilter;
+        const matchesSearch = card.dataset.name.includes(query) || card.textContent.toLocaleLowerCase("es").includes(query);
+        const visible = matchesCategory && matchesSearch;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      emptyState.style.display = visibleCount ? "none" : "block";
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((item) => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        updateProducts();
+      });
+    });
+
+    document.querySelectorAll("[data-category-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        activeFilter = link.dataset.categoryLink;
+        filterButtons.forEach((button) => {
+          const selected = button.dataset.filter === activeFilter;
+          button.classList.toggle("active", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        updateProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", updateProducts);
+    document.querySelector("#search-focus").addEventListener("click", () => {
+      document.querySelector("#coleccion").scrollIntoView({ behavior: "smooth" });
+      searchInput.focus({ preventScroll: true });
+    });
+
+    function showToast(message) {
+      const toast = document.querySelector(".toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2300);
+    }
+
+    document.querySelectorAll(".add-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        bagCount += 1;
+        document.querySelector(".bag-count").textContent = String(bagCount);
+        showToast(`${button.closest(".product-card").querySelector(".product-name").textContent} añadido a tu bolsa ♡`);
+      });
+    });
+
+    document.querySelectorAll(".wishlist").forEach((button) => {
+      button.addEventListener("click", () => {
+        const saved = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(saved));
+        button.textContent = saved ? "♥" : "♡";
+        showToast(saved ? "Guardado en tus favoritos ♡" : "Eliminado de tus favoritos");
+      });
+    });
+
+    document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#form-message").textContent = "¡Ya estás dentro! Pronto recibirás una sorpresa bonita. ♡";
+      event.currentTarget.reset();
+    });
+  </script>
+  <style>
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    [hidden] { display: none !important; }
+  </style>
+  <style>
+    :root {
+      --ink: #11100f;
+      --paper: #f5f2ec;
+      --coral: #b69a64;
+      --pink: #e8e2d8;
+      --lime: #ded8cb;
+      --muted: #77736d;
+      --line: #ded9cf;
+    }
+
+    body { background: var(--paper); }
+    .announcement {
+      min-height: 31px;
+      background: #11100f;
+      color: #e9e4dc;
+      font-size: 9px;
+      letter-spacing: .2em;
+    }
+    .site-header {
+      height: 82px;
+      background: #f5f2ec;
+      color: var(--ink);
+      border-bottom: 1px solid #ded9cf;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      letter-spacing: .24em;
+    }
+    .brand span { color: #a68b58; }
+    .main-nav { font-size: 9px; letter-spacing: .18em; }
+    .main-nav a:hover { color: #a68b58; }
+    .icon-button { color: var(--ink); }
+    .bag-count { background: #a68b58; color: white; }
+
+    .hero {
+      min-height: min(680px, calc(100svh - 113px));
+      background: #e8e2d8;
+    }
+    .hero-image {
+      inset: 0 0 0 48%;
+      background:
+        linear-gradient(90deg, #e8e2d8 0%, rgba(232,226,216,.7) 7%, rgba(232,226,216,0) 35%),
+        url("https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1800&q=88") center 35% / cover;
+      filter: saturate(.55);
+    }
+    .hero-image::after { background: linear-gradient(0deg, rgba(17,16,15,.2), transparent 38%); }
+    .hero-content { padding-left: 11%; }
+    .eyebrow { font-size: 9px; letter-spacing: .22em; }
+    .eyebrow::before { width: 24px; color: #a68b58; }
+    .hero h1 {
+      font-size: clamp(64px, 8vw, 105px);
+      letter-spacing: -.065em;
+      line-height: .9;
+    }
+    .hero h1 em { color: #a68b58; }
+    .hero-copy { max-width: 310px; font-size: 12px; }
+    .button {
+      min-height: 47px;
+      border-color: #11100f;
+      background: #11100f;
+      font-size: 9px;
+      letter-spacing: .18em;
+    }
+    .button:hover { background: transparent; color: #11100f; }
+    .hero-note {
+      background: #f5f2ec;
+      font-size: 13px;
+      letter-spacing: .03em;
+    }
+    .ticker { background: #11100f; }
+    .ticker-track { font-size: 9px; letter-spacing: .2em; }
+    .ticker b { color: #b69a64; }
+
+    .section { padding-top: 98px; padding-bottom: 102px; }
+    .section-heading h2, .newsletter h2, .campaign-content h2 { font-weight: 400; }
+    .text-link { font-size: 9px; letter-spacing: .18em; }
+    .category-grid { gap: 12px; }
+    .category-card { min-height: 335px; background: #e5dfd5; }
+    .category-card img { filter: saturate(.68); }
+    .category-card::after { inset: 35% 0 0; background: linear-gradient(transparent, rgba(14,13,12,.72)); }
+    .category-info { padding: 24px; }
+    .category-info h3 { font-size: 34px; }
+    .category-info span { font-size: 8px; letter-spacing: .18em; }
+
+    .products-section { background: #ebe7df; }
+    .filter-chip { border-radius: 0; border-color: #c9c2b7; font-size: 9px; letter-spacing: .08em; }
+    .filter-chip:hover, .filter-chip.active { border-color: #11100f; background: #11100f; }
+    .product-visual { background: #ded8ce; }
+    .product-visual img { filter: saturate(.68); }
+    .product-tag { background: #b69a64; color: #11100f; font-size: 7px; letter-spacing: .15em; }
+    .wishlist { border-radius: 0; }
+    .product-type { font-size: 8px; letter-spacing: .14em; }
+    .product-name { font-family: var(--serif); font-size: 16px; font-weight: 400; }
+    .product-sub { font-size: 10px; }
+    .price { font-size: 11px; }
+    .add-button { border-color: #11100f; font-size: 8px; letter-spacing: .14em; }
+    .add-button:hover { background: #11100f; }
+
+    .campaign { background: #d8d1c5; }
+    .campaign-image {
+      background-image: url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=85");
+      filter: saturate(.55);
+    }
+    .campaign-content { padding-left: clamp(40px, 9vw, 130px); }
+    .campaign-content p:not(.eyebrow) { max-width: 330px; font-size: 12px; }
+    .campaign-content .button { border-color: #11100f; background: #11100f; }
+    .campaign-content .button:hover { background: transparent; }
+
+    .newsletter { padding-top: 88px; padding-bottom: 91px; }
+    .newsletter p { font-size: 11px; }
+    .newsletter-form { border-color: #aaa295; }
+    .newsletter-form button { letter-spacing: .17em; }
+    .form-message { color: #675a40 !important; }
+    .footer { background: #11100f; }
+    .footer .brand { color: #f5f2ec; }
+    .footer .brand span { color: #b69a64; }
+    .footer-links a:hover { color: #b69a64; }
+    .toast { background: #11100f; }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 650px; background: #e8e2d8; }
+      .hero-image {
+        inset: 0;
+        background:
+          linear-gradient(0deg, #e8e2d8 0%, rgba(232,226,216,.88) 17%, rgba(232,226,216,.06) 76%),
+          url("https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=85") center 30% / cover;
+      }
+      .hero-content { padding-left: 8%; }
+      .category-card { min-height: 270px; }
+    }
+    @media (max-width: 470px) {
+      .site-header { height: 68px; }
+      .brand { font-size: 17px; }
+      .section { padding-top: 68px; padding-bottom: 72px; }
+      .category-card { min-height: 215px; }
+    }
+  </style>
+</body>
+</html>
